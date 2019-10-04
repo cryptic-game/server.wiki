@@ -13,7 +13,7 @@ Request:
 Response:
 ```json
 {
-  "online":<number of online players>
+  "online":"<number of online players [number]>"
 }
 ```
 
@@ -24,15 +24,15 @@ Request:
 ```json
 {
   "action":"login",
-  "name":"<username>",
-  "password":"<password>"
+  "name":"<username [string]>",
+  "password":"<password [string]>"
 }
 ```
 
 Response:
 ```json
 {
-  "token":"<session token>"
+  "token":"<session token [string, UUID]>"
 }
 ```
 
@@ -58,14 +58,14 @@ Request:
 ```json
 {
   "action":"session",
-  "token":"<session token>"
+  "token":"<session token [string, UUID]>"
 }
 ```
 
 Response:
 ```json
 {
-  "token":"<session token>"
+  "token":"<session token [string, UUID]>"
 }
 ```
 
@@ -91,16 +91,16 @@ Request:
 ```json
 {
   "action":"register",
-  "name":"<username>",
-  "mail":"<mail address>",
-  "password":"<password>"
+  "name":"<username [string]>",
+  "mail":"<mail address [string]>",
+  "password":"<password [string]>"
 }
 ```
 
 Response:
 ```json
 {
-  "token":"<session token>"
+  "token":"<session token [string, UUID]>"
 }
 ```
 
@@ -140,9 +140,9 @@ Request:
 ```json
 {
   "action":"password",
-  "name":"<username>",
-  "password":"<old password>",
-  "new":"<new password>",
+  "name":"<username [string]>",
+  "password":"<old password [string]>",
+  "new":"<new password [string]>",
 }
 ```
 
@@ -183,11 +183,11 @@ Request:
 Response:
 ```json
 {
-  "name":"<username>",
-  "mail":"<mail address>",
-  "created":<timestamp when the user was created>,
-  "last":<timestamp when the user was last logged in>,
-  "online":<number of online players>
+  "name":"<username [string]>",
+  "mail":"<mail address [string]>",
+  "created":"<timestamp when the user was created [number]>",
+  "last":"<timestamp when the user was last logged in [number]>",
+  "online":"<number of online players [number]>
 }
 ```
 
@@ -212,7 +212,7 @@ Request:
 ```json
 {
   "action":"register",
-  "name":"<name of the microservice>"
+  "name":"<name of the microservice [string]>"
 }
 ```
 
@@ -231,8 +231,8 @@ Request:
 ```json
 {
   "action":"address",
-  "user":"<uuid of the user>",
-  "data":"<data sent to the user>"
+  "user":"<uuid of the user [string, UUID]>",
+  "data":"<data sent to the user [JSON]>"
 }
 ```
 
@@ -251,8 +251,8 @@ Request:
 ```json
 {
   "action":"user",
-  "tag":"<uuid of the request>",
-  "data":{"user":"<uuid of the user>"}
+  "tag":"<uuid of the request [string, UUID]>",
+  "data":{"user":"<uuid of the user [string, UUID]>"}
 }
 ```
 
@@ -260,22 +260,22 @@ Response:
 * user is not valid
 ```json
 {
-  "tag":"<uuid of the request>",
+  "tag":"<uuid of the request [string, UUID]>",
   "data":{"valid":false}
 }
 ```
 * user is valid
 ```json
 {
-  "tag":"<uuid of the request>",
+  "tag":"<uuid of the request [string, UUID]>",
   "data":
     {
       "valid":true,
-      "uuid":"<uuid of the user>",
-      "name":"<username of the user>",
-      "mail":"<mail address of the user>",
-      "created":<timestamp when the user was created>,
-      "last":<timestamp when the user was last logged in>
+      "uuid":"<uuid of the user [string, UUID]>",
+      "name":"<username of the user [string]>",
+      "mail":"<mail address of the user [string]>",
+      "created":"<timestamp when the user was created [number]>",
+      "last":"<timestamp when the user was last logged in [number]>"
     }
 }
 ```
