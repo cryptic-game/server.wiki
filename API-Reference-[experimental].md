@@ -167,3 +167,38 @@ Errors:
   "error":"permissions denied"
 }
 ```
+
+## Info Action
+### Get Information About the Logged-In User
+
+Prerequisite: the user must be logged in
+
+Request:
+```json
+{
+  "action":"info"
+}
+```
+
+Response:
+```json
+{
+  "name":"<username>",
+  "mail":"<mail address>",
+  "created":"<timestamp when the user was created>",
+  "last":"<timestamp when the user was last logged in>",
+  "online":"<number of online players>"
+}
+```
+
+## Delete Action
+### Delete the Logged-In User
+
+Prerequisite: the user must be logged in
+
+Request:
+```json
+{
+  "action":"delete"
+}
+```
