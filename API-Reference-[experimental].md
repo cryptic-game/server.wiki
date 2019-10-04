@@ -13,7 +13,7 @@ Request:
 Response:
 ```json
 {
-  "online":"<number of online players>"
+  "online":<number of online players>
 }
 ```
 
@@ -149,7 +149,7 @@ Request:
 Response:
 ```json
 {
-  "success":"true"
+  "success":true
 }
 ```
 
@@ -185,9 +185,9 @@ Response:
 {
   "name":"<username>",
   "mail":"<mail address>",
-  "created":"<timestamp when the user was created>",
-  "last":"<timestamp when the user was last logged in>",
-  "online":"<number of online players>"
+  "created":<timestamp when the user was created>,
+  "last":<timestamp when the user was last logged in>,
+  "online":<number of online players>
 }
 ```
 
@@ -200,5 +200,90 @@ Request:
 ```json
 {
   "action":"delete"
+}
+```
+
+# MicroService Endpoints
+
+## Register Action
+### Register a New MicroServer
+
+Request:
+```json
+{
+  "action":"register",
+  "name":"<name of the microservice>"
+}
+```
+
+Errors:
+* missing parameters
+```json
+{
+  "error":"missing parameters"
+}
+```
+
+## Address Action
+### Send Data to a User
+
+Request:
+```json
+{
+  "action":"address",
+  "user":"<uuid of the user>",
+  "data":"<data sent to the user>"
+}
+```
+
+Errors:
+* missing parameters
+```json
+{
+  "error":"missing parameters"
+}
+```
+
+## User Action
+### Get Information About a user
+
+Request:
+```json
+{
+  "action":"user",
+  "tag":"<uuid of the request>",
+  "data":{"user":"<uuid of the user>"}
+}
+```
+
+Response:
+* user is not valid
+```json
+{
+  "tag":"<uuid of the request>",
+  "data":{"valid":false}
+}
+```
+* user is valid
+```json
+{
+  "tag":"<uuid of the request>",
+  "data":
+    {
+      "valid":true,
+      "uuid":"<uuid of the user>",
+      "name":"<username of the user>",
+      "mail":"<mail address of the user>",
+      "created":<timestamp when the user was created>,
+      "last":<timestamp when the user was last logged in>
+    }
+}
+```
+
+Errors:
+* missing parameters
+```json
+{
+  "error":"missing parameters"
 }
 ```
