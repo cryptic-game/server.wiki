@@ -1,5 +1,33 @@
 # User Endpoints
 
+## Contact MicroService
+### Contact a MicroService Endpoint
+Request:
+```json
+{
+  "tag":"<tag of the request [string, UUID]>",
+  "ms":"<microservice [string]>",
+  "endpoint":"<microservice endpoint [string]>",
+  "data":"<data sent to the microservice [JSON]>"
+}
+```
+
+Response:
+```json
+{
+  "tag":"<tag of the request [string, UUID]>",
+  "data":"<data sent by the microservice [JSON]>"
+}
+```
+
+Errors:
+* microservice did not answer
+```json
+{
+  "error":"timeout"
+}
+```
+
 ## Status Action
 ### Get the Number of Online Players
 
