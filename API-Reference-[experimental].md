@@ -79,6 +79,25 @@ Errors:
 }
 ```
 
+## Logout Action
+### Log Out
+
+Prerequisite: the user must be logged in
+
+Request:
+```json
+{
+  "action":"logout"
+}
+```
+
+Response:
+```json
+{
+  "status":"logout"
+}
+```
+
 ## Session Action
 ### Log In Using a Valid Session Token
 
@@ -229,6 +248,13 @@ Request:
 ```json
 {
   "action":"delete"
+}
+```
+
+Response:
+```json
+{
+  "status":"logout"
 }
 ```
 
