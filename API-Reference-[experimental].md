@@ -212,6 +212,7 @@ Response:
 ```json
 {
   "name":"<username [string]>",
+  "uuid":"<uuid of the user [string, UUID]>",
   "mail":"<mail address [string]>",
   "created":"<timestamp when the user was created [number]>",
   "last":"<timestamp when the user was last logged in [number]>",
