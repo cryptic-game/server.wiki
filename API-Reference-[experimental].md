@@ -45,6 +45,86 @@ Response:
 }
 ```
 
+## Setting Action
+### Add or Modify Setting
+
+Request:
+```json
+{
+  "action":"setting",
+  "key":"<key [string]>",
+  "value":"<value [string]>"
+}
+```
+
+Response:
+```json
+{
+  "key":"<key [string]>",
+  "value":"<value [string]>"
+}
+```
+
+Errors:
+* the key or the value is to long
+```json
+{
+  "error":"unsupported parameter size"
+}
+```
+
+### Get Setting
+
+Request:
+```json
+{
+  "action":"setting",
+  "key":"<key [string]>"
+}
+```
+
+Response:
+```json
+{
+  "key":"<key [string]>",
+  "value":"<value [string]>"
+}
+```
+
+Errors:
+* the setting does not exist
+```json
+{
+  "error":"unknown setting"
+}
+```
+
+### Delete Setting
+
+Request:
+```json
+{
+  "action":"setting",
+  "key":"<key [string]>",
+  "delete":""
+}
+```
+
+Response:
+```json
+{
+  "success":true
+}
+```
+
+Errors:
+* the setting does not exist
+```json
+{
+  "error":"unknown setting"
+}
+```
+
 ## Login Action
 ### Log In Using the Access Data
 
