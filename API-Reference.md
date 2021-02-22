@@ -219,7 +219,6 @@ Request:
 {
   "action":"register",
   "name":"<username [string]>",
-  "mail":"<mail address [string]>",
   "password":"<password [string]>"
 }
 ```
